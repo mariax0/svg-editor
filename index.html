@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editor SVG</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="main-container">
+      <div id="second-container">
+        <svg id="draw-area" width="600" height="500"></svg>
+        <div id="side-toolbar">
+          <button id="btn-undo" title="Undo (Ctrl+Z)">
+            <img src="media/undo.png" width="24" height="24" />
+          </button>
+          <button id="btn-select">
+            <img src="media/select.png" width="24" height="24" />
+          </button>
+          <button id="btn-delete">
+            <img src="media/delete.png" width="24" height="24" />
+          </button>
+        </div>
+      </div>
+      <div id="toolbar">
+        <button id="btn-line">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <line
+              x1="4"
+              y1="20"
+              x2="20"
+              y2="4"
+              stroke="black"
+              stroke-width="2"
+            />
+          </svg>
+        </button>
+        <button id="btn-rect">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <rect
+              x="4"
+              y="4"
+              width="16"
+              height="16"
+              stroke="black"
+              stroke-width="2"
+              fill="none"
+            />
+          </svg>
+        </button>
+        <button id="btn-ellipse">
+          <svg width="24" height="24" viewBox="0 0 24 24">
+            <ellipse
+              cx="12"
+              cy="12"
+              rx="8"
+              ry="8"
+              stroke="black"
+              stroke-width="2"
+              fill="none"
+            />
+          </svg>
+        </button>
+        <label> Color: <input type="color" id="stroke-color" /></label>
+        <label> Width: <input type="number" id="stroke-width" /></label>
+        <label>
+          Fill: <input type="color" id="fill-color" value="#ffffff"
+        /></label>
+      </div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>

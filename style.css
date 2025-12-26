@@ -1,0 +1,95 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #c7c7c7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 48px;
+  margin-bottom: 24px;
+}
+
+#second-container {
+  display: flex;
+  flex-direction: row;
+  align-items: top;
+  gap: 10px;
+}
+
+#draw-area {
+  border: 5px solid #e5e5e5;
+  background-color: #fff;
+  cursor: crosshair;
+}
+
+#toolbar,
+#side-toolbar {
+  background-color: #63646d;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+#toolbar {
+  width: 590px;
+  flex-direction: row;
+  justify-content: center;
+}
+
+#side-toolbar {
+  flex-direction: column;
+  justify-content: top;
+  width: auto;
+  height: 400px;
+  gap: 20px;
+}
+
+#toolbar button,
+#side-toolbar button {
+  width: 40px;
+  height: 40px;
+  background-color: #eaedff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+#toolbar button:hover,
+#side-toolbar button:hover {
+  background-color: #bdbdbd;
+}
+
+#toolbar label,
+#side-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffffff;
+}
+
+#toolbar input[type="color"],
+#toolbar input[type="number"] {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 2px;
+  width: 50px;
+}
+
+.selected {
+  stroke-dasharray: 5, 5;
+  stroke: #999 !important;
+}
