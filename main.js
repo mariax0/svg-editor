@@ -1,11 +1,11 @@
-let currentTool = null;
 let svg = document.getElementById("draw-area");
-let startX = 0,
-  startY = 0;
+let currentTool = null;
+let startX = 0;
+let startY = 0;
 let isDrawing = false;
 let previewElement = null;
-let history = [];
 let selectedElement = null;
+let history = []; // Contine ultimele n actiuni
 
 // Butoane
 document
@@ -117,21 +117,15 @@ function endDraw(e) {
 
     svg.appendChild(element);
 
-    history.push(element);
+    history.push({
+      type: "create",
+      element: element,
+    });
   }
 
   if (previewElement) {
     svg.removeChild(previewElement);
     previewElement = null;
-  }
-}
-
-function undo() {
-  if (history.length > 0) {
-    let lastElement = history.pop();
-    if (lastElement) {
-      svg.removeChild(lastElement);
-    }
   }
 }
 
@@ -158,9 +152,14 @@ function selectElement(e) {
 }
 
 function applyChanges() {
-  if (!selectedElement) {
-    return;
-  }
+  if (!selectedElement) return;
+
+  // Salvare stare inainte de modificare
+  let oldAttrs = {
+    stroke: selectedElement.getAttribute("stroke"),
+    strokeWidth: selectedElement.getAttribute("stroke-width"),
+    fill: selectedElement.getAttribute("fill"),
+  };
 
   selectedElement.setAttribute(
     "stroke",
@@ -174,6 +173,12 @@ function applyChanges() {
     "fill",
     document.getElementById("fill-color").value
   );
+
+  history.push({
+    type: "modify",
+    element: selectedElement,
+    oldAttrs: oldAttrs,
+  });
 }
 
 // Diferentiere mousedown pentru selectie sau desen
@@ -186,9 +191,43 @@ function handleMouseDown(e) {
 }
 
 function deleteSelected() {
-  if (selectedElement) {
-    svg.removeChild(selectedElement);
-    selectedElement = null;
+  if (!selectedElement) return;
+
+  history.push({
+    type: "delete",
+    element: selectedElement,
+  });
+
+  svg.removeChild(selectedElement);
+  selectedElement = null;
+}
+
+function undo() {
+  if (history.length === 0) return;
+
+  let action = history.pop();
+
+  if (action.type === "create") {
+    svg.removeChild(action.element);
+
+    if (selectedElement === action.element) {
+      selectedElement = null;
+    }
+  } else if (action.type === "delete") {
+    svg.appendChild(action.element);
+  } else if (action.type === "modify") {
+    let elem = action.element;
+    elem.setAttribute("stroke", action.oldAttrs.stroke);
+    elem.setAttribute("stroke-width", action.oldAttrs.strokeWidth);
+    elem.setAttribute("fill", action.oldAttrs.fill);
+
+    // Daca elementul era selectat, actualizam si inputurile
+    if (selectedElement === elem) {
+      document.getElementById("stroke-color").value = action.oldAttrs.stroke;
+      document.getElementById("stroke-width").value =
+        action.oldAttrs.strokeWidth;
+      document.getElementById("fill-color").value = action.oldAttrs.fill;
+    }
   }
 }
 
